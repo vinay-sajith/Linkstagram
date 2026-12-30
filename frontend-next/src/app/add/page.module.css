@@ -1,0 +1,250 @@
+
+/* Main hero wrapper */
+.heroShell {
+    position: relative;
+    height: 100vh;
+    min-height: 100vh;
+}
+
+/* Initial hero */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 3rem;
+    padding: 2rem;
+
+    background-color: #F42902;
+    color: #FDFDFF;
+}
+
+/* Linkstagram wordmark */
+.logo {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.08em;
+
+    font-family: var(--font-geist-sans);
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 800;
+    letter-spacing: -0.075em;
+    line-height: 1;
+
+    color: #FDFDFF;
+}
+
+/* Logo icon */
+.logoIcon {
+    width: 70px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background-color: #FDFDFF;
+    border-radius: 20%;
+    margin-top: 20px;
+}
+
+.logoIcon img {
+    width: 125%;
+    height: 100%;
+    object-fit: contain;
+    transform: rotate(-15deg);
+    transform-origin: center;
+}
+
+/* Link composer */
+.composer {
+    box-sizing: border-box;
+    width: min(840px, 80%);
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    padding: 10px 12px 10px 20px;
+
+    background-color: #101013;
+    border-radius: 999px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* URL input */
+.urlInput {
+    flex: 1;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-family: inherit;
+    font-size: 1.1rem;
+    color: #ffffff;
+}
+
+.urlInput::placeholder {
+    color: #999999;
+}
+
+/* Submit button */
+.submitButton {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    padding: 0;
+    margin: 0;
+
+    position: static;
+    line-height: 1;
+
+    background-color: #83FD80;
+    color: #171717;
+
+    font-size: 28px;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+.submitButton:hover:not(:disabled) {
+    transform: scale(1.06);
+}
+
+.submitButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.buttonimg {
+    width: 50px;
+    height: 40px;
+    object-fit: contain;
+    display: block;
+}
+
+/* Feedback messages */
+.error,
+.success {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.error {
+    color: #FDFDFF;
+}
+
+.success {
+    color: #83FD80;
+}
+
+/* Compact navbar state */
+.compact {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+
+    width: 100%;
+    height: 150px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 0.5rem;
+    padding: 0.8rem 5%;
+
+    box-sizing: border-box;
+    background-color: #F42902;
+}
+
+/* Compact logo */
+.compact .logo {
+    font-size: 2rem;
+    gap: 0.3rem;
+}
+/* Remove excess hero space after compaction */
+.compactShell {
+    height: 290px;
+    min-height: 290px;
+}
+
+/* Compact logo icon */
+.compact .logoIcon {
+    width: 32px;
+    height: 36px;
+    margin-top: 0;
+}
+
+/* Compact composer */
+.compact .composer {
+    width: min(620px, 100%);
+    min-height: 52px;
+    padding: 6px 10px 6px 18px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .hero {
+        gap: 2.5rem;
+        padding: 1.25rem;
+    }
+
+    .composer {
+        width: 100%;
+        min-height: 64px;
+    }
+
+    .submitButton {
+        width: 46px;
+        height: 46px;
+    }
+
+    .compact {
+        height: 125px;
+        padding: 0.5rem 1rem;
+        gap: 0.4rem;
+    }
+    .compactShell {
+        height: 265px;
+        min-height: 265px;
+    }
+
+
+    .compact .logo {
+        font-size: 1.6rem;
+    }
+
+    .compact .logoIcon {
+        width: 27px;
+        height: 30px;
+    }
+
+    .compact .composer {
+        min-height: 48px;
+    }
+}

@@ -1,0 +1,17 @@
+.transitionPage {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #F42902;
+  overflow: hidden;
+}
+
+.loadingText {
+  margin-top: 20px;
+  color: white;
+  font-size: 14px;
+  letter-spacing: 1px;
+}

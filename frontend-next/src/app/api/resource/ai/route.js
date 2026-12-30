@@ -1,37 +1,34 @@
-import { cookies } from "next/headers";
+
 import { NextResponse } from "next/server";
+import { djangoFetch } from "@/lib/django";
+import { forwardCookies } from "@/lib/api-response";
 
 export async function POST(request) {
-  const data = await request.json();
+    const data = await request.json();
 
-  const cookieStore = await cookies();
-  const accessToken = cookieStore.get("access")?.value;
-  const refreshToken = cookieStore.get("refresh")?.value;
+    const options = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+        cache: "no-store",
+    };
 
-
-  if (!accessToken) {
-    return NextResponse.json(
-      { detail: "Authentication required" },
-      { status: 401 }
+    const {
+        response: djangoResponse,
+        setCookies
+    } = await djangoFetch(
+        request,
+        "/resources/ai/",
+        options
     );
-  }
 
-  const response = await fetch(
-    `${process.env.DJANGO_API_URL}/resources/ai/`,
-    {
-      method: "POST",
-      headers: {
-        Cookie: `access=${accessToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-      cache: "no-store",
-    }
-  );
+    const responseData = await djangoResponse.json();
 
-  const responseData = await response.json();
+    const finalResponse = NextResponse.json(responseData, {
+        status: djangoResponse.status,
+    });
 
-  return NextResponse.json(responseData, {
-    status: response.status,
-  });
+    return forwardCookies(finalResponse, setCookies);
 }

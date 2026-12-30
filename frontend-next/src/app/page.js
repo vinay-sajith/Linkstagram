@@ -2,11 +2,12 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import CategoryCard from "./components/CategoryCard";
 import AddResourcePage from "./add/page";
+import styles from "./page.module.css";
+import Navbar from "./components/Navbar";
 
 export default async function Home() {
 
 
-  // 1. Read browser cookies
   const cookieStore = await cookies();
 
 const resourceResponse = await fetch(
@@ -18,7 +19,6 @@ const resourceResponse = await fetch(
         cache: "no-store",
     })
 
-  // 5. Handle errors
 if (resourceResponse.status === 401) {
     redirect("/login");
 }
@@ -35,42 +35,36 @@ const categories = await resourceResponse.json();
 
 
   return (
-    <main>
-      <header>
-        <h2>linkstagram.</h2>
-      </header>
+    <main className={styles.homePage}>
 
-      <section>
-        <p>YOUR PERSONAL LIBRARY</p>
 
-        <h1>
-          Your knowledge,
-          <br />
-          beautifully organized.
-        </h1>
+        <AddResourcePage />
 
-        <p>
-          Keep your favorite links organized in one place.
-          Find what you need, when you need it.
-        </p>
+        <section className={styles.categoriesSection}>
+            <h2>Your collections</h2>
 
-        <div><AddResourcePage/></div>
-      </section>
+            {categories.length === 0 ? (
+                <p>No categories found.</p>
+            ) : (
+                <div className={styles.categoriesGrid}>
+                    {
+                      categories.map((category, index) => (
 
-      <section>
-        <h2>Your Categories</h2>
 
-        {categories.length === 0 ? (
-          <p>No categories found.</p>
-        ) : (
-          categories.map((category) => (
-            <CategoryCard
-              key={category.id}
-              category={category}
-            />
-          ))
-        )}
-      </section>
+                                <CategoryCard
+                            key={category.id}
+                            category={category}
+                            
+                        />
+                      
+                    ))}
+                </div>
+            )}
+
+        </section>
+      
+
+
     </main>
-  );
+);
 }

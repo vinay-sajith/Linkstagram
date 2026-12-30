@@ -1,13 +1,26 @@
 import Link from "next/link";
-export default function CategoryCard({category}){
-    return(
-        <div>
-      <Link href={`/categories/${category.id}`}>
-              <h3>{category.name}</h3>
-      </Link>
+import FolderArtwork from "./FolderArtwork";
+import styles from "./CategoryCard.module.css";
 
-      <p>{category.count} resources</p>
-        </div>
-    )
+export default function CategoryCard({ category }) {
+    return (
+            <>
 
+        <Link
+            href={`/categories/${category.id}`}
+            className={styles.card}
+        >
+            <FolderArtwork
+                faviconUrl={category.first_resource_favicon}
+            />
+
+            <div className={styles.info}>
+                <h3>{category.name}</h3>
+                <p>{category.count} resources</p>
+            </div>
+        </Link>
+        
+                </>
+
+    );
 }

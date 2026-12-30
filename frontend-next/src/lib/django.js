@@ -14,9 +14,7 @@ export async function djangoFetch(request,path, options = {}) {
         ...options,
         headers: headers
     });
-    console.log("ACCESS TOKEN EXISTS:", !!accessToken);
-console.log("REFRESH TOKEN EXISTS:", !!refreshToken);
-console.log("DJANGO RESPONSE STATUS:", response.status);
+   
     const refreshUrl = new URL("/api/refresh", request.url);
     if (response.status === 401 && refreshToken){
            const refreshResponse = await fetch(refreshUrl, {
@@ -57,8 +55,6 @@ console.log("DJANGO RESPONSE STATUS:", response.status);
     setCookies: []
 };}
 console.log("INTERNAL REFRESH STATUS:", refreshResponse.status);
-
-
 console.log("REFRESH RESPONSE COOKIE COUNT:", setCookies.length);
 console.log(
     "NEW ACCESS COOKIE:",

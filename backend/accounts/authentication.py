@@ -13,6 +13,6 @@ class CookieJWTAuthentication(JWTAuthentication):
         validated_token = self.get_validated_token(raw_token)
         user = self.get_user(validated_token)
 
-        print("Authenticated user:", user.username)
 
         return (user, validated_token)
+    

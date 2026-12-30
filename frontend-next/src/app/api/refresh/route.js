@@ -13,7 +13,7 @@ export async function POST(request) {
             { status: 401 }
         );
     }
-    const refreshResponse = await fetch(`${process.env.DJANGO_API_URL}/token/refresh/`,
+    const refreshResponse = await fetch(`${process.env.DJANGO_API_URL}/api/accounts/token/refresh/`,
     {
         method:"POST",
         headers:{

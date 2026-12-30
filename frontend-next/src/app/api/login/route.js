@@ -3,7 +3,7 @@ export async function POST(request) {
     const credentials = await request.json();
 
     const djangoResponse = await fetch(
-      `${process.env.DJANGO_API_URL}/login/`,
+     `${process.env.DJANGO_API_URL}/api/accounts/login/`,
       {
         method: "POST",
         headers: {

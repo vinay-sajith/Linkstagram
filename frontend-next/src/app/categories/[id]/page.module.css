@@ -1,0 +1,172 @@
+
+/* Main page */
+.categoryPage {
+    min-height: 100vh;
+    box-sizing: border-box;
+
+    background-color: #F42902;
+    color: #FDFDFF;
+
+    padding: 40px 6% 80px;
+}
+
+/* Main content container */
+.container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+/* Back navigation */
+.backLink {
+    display: inline-flex;
+    align-items: center;
+
+    margin-bottom: 55px;
+
+    color: #FDFDFF;
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: opacity 0.2s ease;
+}
+
+.backLink:hover {
+    opacity: 0.7;
+}
+
+/* Category heading */
+.categoryHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 45px;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+
+    color: #FDFDFF;
+    opacity: 0.8;
+}
+
+.categoryHeader h1 {
+    margin: 0;
+
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+
+    color: #FDFDFF;
+}
+
+.resourceCount {
+    margin: 12px 0 0;
+
+    color: #FDFDFF;
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+/* Resource count badge */
+.countBadge {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: #83FD80;
+    color: #171717;
+
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+/* Resource list */
+.resourceList {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    width: 100%;
+}
+
+/* Empty state */
+.emptyState {
+    padding: 55px 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+
+    background-color: #FDFDFF;
+    color: #171717;
+
+    border-radius: 20px;
+}
+
+.emptyState h2 {
+    margin: 0;
+    font-size: 1.7rem;
+}
+
+.emptyState p {
+    margin: 0;
+    color: #777777;
+}
+
+.addLink {
+    margin-top: 12px;
+
+    padding: 12px 22px;
+
+    background-color: #83FD80;
+    color: #171717;
+
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.addLink:hover {
+    background-color: #6BE968;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .categoryPage {
+        padding: 28px 5% 60px;
+    }
+
+    .backLink {
+        margin-bottom: 38px;
+    }
+
+    .categoryHeader {
+        margin-bottom: 30px;
+    }
+
+    .countBadge {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .resourceList {
+        gap: 16px;
+    }
+}

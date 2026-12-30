@@ -1,12 +1,16 @@
+
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import styles from "./page.module.css";
+import GoogleLoginButton from "../components/auth/GoogleLoginButton";
 
 export default function LoginPage() {
   const router = useRouter();
 
-  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -24,7 +28,7 @@ export default function LoginPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          username,
+          email,
           password,
         }),
       });
@@ -35,12 +39,13 @@ export default function LoginPage() {
         setError(
           typeof data === "string"
             ? data
-            : data.detail || data.message || "Login failed"
+            : data.detail || data.message || data.error || "Login failed"
         );
         return;
       }
 
-      router.push("/");
+     router.replace("./components/auth/transition");
+
     } catch (err) {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -49,36 +54,72 @@ export default function LoginPage() {
   }
 
   return (
-    <main>
-      <h1>Login to Linkstagram</h1>
+    <main className={styles.loginPage}>
+      <div className={styles.loginCard}>
 
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label>Username</label>
-          <input
-            type="text"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            required
-          />
+<div className={styles.cardHeader}>
+    <div className={styles.logo}>
+        <span className={styles.login_logo}>
+            <img src="/logo.svg" alt="Linkstagram logo" />
+        </span>
+    </div>
+
+    <h1>Linkstagram</h1>
+    <p>Organize your digital world.</p>
+</div>
+        <form onSubmit={handleSubmit} className={styles.loginForm}>
+
+          <div className={styles.inputGroup}>
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+              required
+            />
+          </div>
+
+          <div className={styles.inputGroup}>
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+              required
+            />
+          </div>
+
+          {error && (
+            <p className={styles.error}>{error}</p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className={styles.loginButton}
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+                <GoogleLoginButton />
+
+
+        </form>
+        
+
+        <div className={styles.cardFooter}>
+          <p>
+            Don't have an account?
+            <Link href="/register"> Create account</Link>
+          </p>
         </div>
 
-        <div>
-          <label>Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
-
-        {error && <p>{error}</p>}
-
-        <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
-        </button>
-      </form>
+      </div>
     </main>
   );
 }

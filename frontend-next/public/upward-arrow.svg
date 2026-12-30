@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Bold black upward-pointing arrowhead">
+  <path d="M256 80
+           Q259 78 262 83
+           L407 365
+           Q411 374 401 369
+           L266 299
+           Q256 294 246 299
+           L111 369
+           Q101 374 105 365
+           Z"
+        fill="#000"/>
+</svg>

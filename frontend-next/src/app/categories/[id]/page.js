@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import ResourceCard from "../../components/ResourceCard";
-
+import styles from "./page.module.css";
 export default async function CategoryPage({ params }) {
 
   const { id } = await params;
@@ -34,27 +34,67 @@ const resourceResponse = await fetch(
 
 
   return (
-    <main>
-      <Link href="/">Back to Categories</Link>
+    <main className={styles.categoryPage}>
 
-      <h1>{category.name}</h1>
+        <div className={styles.container}>
 
-      <p>{category.count} resources</p>
+            {/* Back navigation */}
+            <Link href="/" className={styles.backLink}>
+                ← Back to collections
+            </Link>
 
-      <section>
-        {resources.length === 0 ? (
-          <p>No resources found in this category.</p>
-        ) : (
-          resources.map((resource) => (
-            <ResourceCard
-              key={resource.id}
-              resource={resource}
-              categories={categories}
-              isLastResource={resources.length === 1}
-            />
-          ))
-        )}
-      </section>
+            {/* Category heading */}
+            <header className={styles.categoryHeader}>
+
+                <div>
+                    <p className={styles.eyebrow}>
+                        YOUR COLLECTION
+                    </p>
+
+                    <h1>{category.name}</h1>
+
+                    <p className={styles.resourceCount}>
+                        {resources.length}{" "}
+                        {resources.length === 1 ? "resource" : "resources"}
+                    </p>
+                </div>
+
+                
+
+            </header>
+
+            {/* Resource list */}
+            <section className={styles.resourceList}>
+
+                {resources.length === 0 ? (
+                    <div className={styles.emptyState}>
+                        <h2>No resources yet</h2>
+                        <p>
+                            Add a link from your homepage to start
+                            building this collection.
+                        </p>
+
+                        <Link href="/" className={styles.addLink}>
+                            Add a resource ↗
+                        </Link>
+                    </div>
+                ) :   (
+                    resources.map((resource) => (
+                        <ResourceCard
+                            key={resource.id}
+                            resource={resource}
+                            categories={categories}
+                            isLastResource={resources.length === 1}
+                        />
+                        
+                    ))
+                   
+                )}
+
+            </section>
+
+        </div>
+
     </main>
-  );
+);
 }
